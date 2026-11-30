@@ -43,6 +43,12 @@
     <FxCompile Include="cube_map.vert.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
+    <FxCompile Include="reflect.vert.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="refract.vert.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="lighting.hlsli">
