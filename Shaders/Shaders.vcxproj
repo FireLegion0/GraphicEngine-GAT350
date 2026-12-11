@@ -106,6 +106,7 @@
     <FxCompile Include="color.frag.hlsl" />
     <FxCompile Include="cube_map.frag.hlsl" />
     <FxCompile Include="cube_map.vert.hlsl" />
+    <FxCompile Include="fullscreen.vert.hlsl" />
     <FxCompile Include="gouraud.frag.hlsl" />
     <FxCompile Include="gouraud.vert.hlsl" />
     <FxCompile Include="multi.frag.hlsl" />
@@ -113,6 +114,7 @@
     <FxCompile Include="phong.vert.hlsl" />
     <FxCompile Include="phong_norm.frag.hlsl" />
     <FxCompile Include="position.vert.hlsl" />
+    <FxCompile Include="postprocess.frag.hlsl" />
     <FxCompile Include="reflect.vert.hlsl" />
     <FxCompile Include="refract.vert.hlsl" />
     <FxCompile Include="unlit.frag.hlsl" />
@@ -121,6 +123,7 @@
   <ItemGroup>
     <None Include="lighting.hlsli" />
     <None Include="uniforms.hlsli" />
+    <None Include="utils.hlsli" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

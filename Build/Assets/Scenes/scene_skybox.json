@@ -1,7 +1,7 @@
 {
   "actors": [
     {
-      "name": "Camera",
+      "name": "CameraA",
       "type": "Actor",
       "tag": "Camera",
       "active": true,
@@ -21,6 +21,26 @@
           "type": "CameraControllerComponent",
           "speed": 3,
           "sensitivity": 0.4
+        }
+      ]
+    },
+    {
+      "name": "CameraB",
+      "type": "Actor",
+      "tag": "Camera",
+      "active": false,
+      "transform": {
+        "position": [ 0, 3, 5 ],
+        "rotation": [ -35, 0, 0 ],
+        "scale": [ 1, 1, 1 ]
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "fov": 30,
+          "near_plane": 0.001,
+          "far_plane": 5000,
+          "aspect_ratio": 1
         }
       ]
     },
@@ -51,7 +71,7 @@
         {
           "type": "LightComponent",
           "light_type": "point",
-          "color": [ 1, 1, 1 ],
+          "color": [ 1, 0, 0 ],
           "intensity": 1.0,
           "range": 40.0
         }
@@ -78,7 +98,7 @@
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/sphere.obj",
+          "model": "models/cube.obj",
           "materials": [ "materials/reflection.instance.json" ]
         }
       ]
@@ -93,8 +113,48 @@
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/sphere.obj",
+          "model": "models/cube.obj",
           "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Cube",
+      "type": "Actor",
+      "tag": "Cube",
+      "active": true,
+      "transform": {
+        "position": [ 0, 5, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cube.obj",
+          "materials": [ "materials/rtt.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "type": "Actor",
+      "tag": "Quad",
+      "active": false,
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Tree",
+      "type": "Actor",
+      "active": true,
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/christmass_tree.glb"
         }
       ]
     }

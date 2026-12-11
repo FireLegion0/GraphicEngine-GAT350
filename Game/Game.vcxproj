@@ -211,10 +211,13 @@
     <None Include="..\Build\Assets\Materials\phong.material.json" />
     <None Include="..\Build\Assets\Materials\phong_default.material.json" />
     <None Include="..\Build\Assets\Materials\phong_norm.material.json" />
+    <None Include="..\Build\Assets\Materials\postprocess.instance.json" />
+    <None Include="..\Build\Assets\Materials\postprocess.material.json" />
     <None Include="..\Build\Assets\Materials\reflection.instance.json" />
     <None Include="..\Build\Assets\Materials\reflection.material.json" />
     <None Include="..\Build\Assets\Materials\refraction.instance.json" />
     <None Include="..\Build\Assets\Materials\refraction.material.json" />
+    <None Include="..\Build\Assets\Materials\rtt.instance.json" />
     <None Include="..\Build\Assets\Materials\skybox.instance.json" />
     <None Include="..\Build\Assets\Materials\skybox.material.json" />
     <None Include="..\Build\Assets\Materials\squirrel.instance.json" />

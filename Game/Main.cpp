@@ -24,8 +24,8 @@
 #include <fstream>
 
 #define GLM_ENABLE_EXPERIMENTAL
-
-#define MAX(a, b) ((a > b) ? a : b)
+//#define RTT
+#define POST_PROCESS
 
 using namespace nu;
 
@@ -35,10 +35,32 @@ int main() {
 	//INITIALIZATION
     Engine::Get().Initialize();
 
+	auto& renderer = Engine::Get().GetRenderer();
+
+    auto colorTexture = std::make_shared<Texture>();
+    auto depthTexture = std::make_shared<Texture>();
+
+    colorTexture->Create(
+        renderer.GetWidth(),
+        renderer.GetHeight(),
+        SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,
+        SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
+        renderer
+    );
+	Resources().AddResource("render_texture", colorTexture);
+
+    depthTexture->Create(
+        renderer.GetWidth(),
+        renderer.GetHeight(),
+        SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
+        SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
+        renderer
+    );
+
 	Scene scene;
 	scene.Load("scenes/scene_skybox.json");
     
-	auto& renderer = Engine::Get().GetRenderer();
+
 
     //MAIN LOOP
     bool quit = false;
@@ -53,7 +75,7 @@ int main() {
                 quit = true;
             }
             if (event.type == SDL_EVENT_KEY_DOWN && event.key.scancode == SDL_SCANCODE_ESCAPE) {
-				quit = true;
+                quit = true;
             }
         }
 
@@ -61,7 +83,7 @@ int main() {
         Engine::Get().Update();
 
         float dt = Engine::Get().GetTime().GetDeltaTime();
-		float time = Engine::Get().GetTime().GetTime();
+        float time = Engine::Get().GetTime().GetTime();
 
         //SCENE
         scene.Update(dt);
@@ -72,14 +94,60 @@ int main() {
 
 
         // RENDER
-        renderer.BeginFrame();
+#ifdef RTT
+        if (renderer.BeginFrame())
+        {
+            // render to texture
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            scene.GetActorByName("Cube")->SetActive(false);
 
-		scene.Draw(renderer);
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            Engine::Get().GetRenderer().EndRenderPass();
 
-        Engine::Get().GetRenderer().EndRenderPass();
-        Engine::Get().GetEditor().Draw(renderer);
+            // render to screen
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            scene.GetActorByName("Cube")->SetActive(true);
 
-        renderer.EndFrame();
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#elif defined(POST_PROCESS)
+        if (renderer.BeginFrame())
+        {
+            // render to texture
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            // render to screen
+            renderer.BeginRenderPass();
+			scene.GetActorByName("PostProcess")->Draw(renderer);
+            Engine::Get().GetRenderer().EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#else
+        if (renderer.BeginFrame()) {
+            renderer.BeginRenderPass();
+
+            scene.Draw(renderer);
+
+            Engine::Get().GetRenderer().EndRenderPass();
+            Engine::Get().GetEditor().Draw(renderer);
+
+            renderer.EndFrame();
+        }
+#endif
+		//PRESENT
+		renderer.Present();
     }
 
     //SHUTDOWN

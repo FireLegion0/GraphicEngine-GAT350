@@ -56,6 +56,7 @@ namespace nu
 		JSON_READ_NAME(document, "emissive_color", m_data.emissiveColor);
 		JSON_READ_NAME(document, "tiling", m_data.tiling);
 		JSON_READ_NAME(document, "offset", m_data.offset);
+		JSON_READ_NAME(document, "params", m_data.params);
 
 		// textures by slot name: "textures": { "base_map": "textures/brick.png" }
 		if (JSON_HAS_NAME(document, "textures"))
@@ -122,6 +123,12 @@ namespace nu
 
 	void MaterialInstance::UpdateGui()
 	{
+		switch (m_material->GetType())
+		{
+			case MaterialType::Lit:
+				break;
+		}
+
 		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
 		ImGui::SliderFloat("Shininess", &m_data.shininess, 2, 256);
@@ -130,6 +137,18 @@ namespace nu
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset), 0.1f);
 
 		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
+
+		ImGui::DragFloat("Param 1", &m_data.params[1], 0.1f);
+
+		ImGui::CheckboxFlags("Grayscale",	&m_data.iparams[0], (uint32_t)PostProcessFlags::GRAYSCALE);
+		ImGui::CheckboxFlags("Invert",		&m_data.iparams[0], (uint32_t)PostProcessFlags::INVERT);
+		ImGui::CheckboxFlags("Tint",		&m_data.iparams[0], (uint32_t)PostProcessFlags::TINT);
+		ImGui::CheckboxFlags("Grain",		&m_data.iparams[0], (uint32_t)PostProcessFlags::GRAIN);
+		ImGui::CheckboxFlags("Scanline",	&m_data.iparams[0], (uint32_t)PostProcessFlags::SCANLINE);
+		ImGui::CheckboxFlags("Vignette",	&m_data.iparams[0], (uint32_t)PostProcessFlags::VIGNETTE);
+		ImGui::CheckboxFlags("Posterize",	&m_data.iparams[0], (uint32_t)PostProcessFlags::POSTERIZE);
+		ImGui::CheckboxFlags("Pixelate",	&m_data.iparams[0], (uint32_t)PostProcessFlags::PIXELATE);
+		ImGui::CheckboxFlags("Wave",		&m_data.iparams[0], (uint32_t)PostProcessFlags::WAVE);
 
 		ImGui::TextColored({ 0, 1, 0, 1 }, "Textures");
 		ImGui::Separator();

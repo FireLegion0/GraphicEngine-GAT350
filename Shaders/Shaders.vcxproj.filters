@@ -49,12 +49,21 @@
     <FxCompile Include="refract.vert.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
+    <FxCompile Include="fullscreen.vert.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="postprocess.frag.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="lighting.hlsli">
       <Filter>Shaders</Filter>
     </None>
     <None Include="uniforms.hlsli">
+      <Filter>Shaders</Filter>
+    </None>
+    <None Include="utils.hlsli">
       <Filter>Shaders</Filter>
     </None>
   </ItemGroup>

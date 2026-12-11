@@ -4,6 +4,6 @@
 	"tiling": [ 1, 1 ],
 	"textures": {
 		"base_map": "textures/ogre_diffuse.bmp",
-		"normal_map": ""
+		"normal_map": "textures/ogre_normal.bmp"
 	}
 }
