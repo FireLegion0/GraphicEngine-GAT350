@@ -17,6 +17,38 @@ namespace nu
 		}
 	}
 
+	bool Texture::Create(uint32_t width, uint32_t height, SDL_GPUTextureFormat format, SDL_GPUTextureUsageFlags usage, const Renderer& renderer)
+	{
+		m_gpuDevice = renderer.GetGPUDevice();
+		m_type = TextureType::Texture2D;
+		m_width = width;
+		m_height = height;
+
+		SDL_GPUTextureCreateInfo info{
+			.type = SDL_GPU_TEXTURETYPE_2D,
+			.format = format,
+			.usage = usage,
+			.width = width,
+			.height = height,
+			.layer_count_or_depth = 1,
+			.num_levels = 1,
+			.sample_count = SDL_GPU_SAMPLECOUNT_1,
+		};
+
+		m_gpuTexture = SDL_CreateGPUTexture(m_gpuDevice, &info);
+		if (m_gpuTexture == nullptr)
+		{
+			std::cerr << "Could not create GPU texture: " << SDL_GetError() << std::endl;
+			return false;
+		}
+		
+		if (usage & SDL_GPU_TEXTUREUSAGE_SAMPLER) {
+			CreateSampler();
+		}
+
+		return true;
+	}
+
 	bool Texture::Load(const std::string& filename, const Renderer& renderer)
 	{
 		if (GetFileExtension(filename) == ".json")

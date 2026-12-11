@@ -84,10 +84,13 @@ namespace nu {
 	void Scene::Draw(const Renderer& renderer) {
 		FrameUniform frameUniform{};
 
-		auto cam = GetActorByName("Camera");
-		if (cam) {
+		frameUniform.time = Engine::Get().GetTime().GetTime();
+
+		auto cams = GetActorByTag("Camera");
+		for(auto cam : cams) {
+			if (!cam->IsActive()) continue;
 			auto camComp = cam->GetComponent<CameraComponent>();
-			if(camComp){
+			if (camComp) {
 				frameUniform.cameraPosition = cam->GetTransform().position;
 				frameUniform.view = camComp->GetView();
 				frameUniform.projection = camComp->GetProjection();
@@ -95,6 +98,8 @@ namespace nu {
 
 				renderer.SetVertexUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
 				renderer.SetFragmentUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+
+				break;
 			}
 		}
 

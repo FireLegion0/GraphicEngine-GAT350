@@ -27,6 +27,31 @@ namespace nu
 			return false;
 		}
 
+		std::string materialType;
+		JSON_READ(document, materialType);
+		if (materialType == "lit") {
+			m_type = MaterialType::Lit;
+		}
+		else if (materialType == "unlit") {
+			m_type = MaterialType::Unlit;
+		}
+		else if (materialType == "postprocess") {
+			m_type = MaterialType::PostProcess;
+		}
+		else if (materialType == "skybox") {
+			m_type = MaterialType::Skybox;
+		}
+		else if (materialType == "reflection") {
+			m_type = MaterialType::Reflection;
+		}
+		else if (materialType == "refraction") {
+			m_type = MaterialType::Refraction;
+		}
+		else {
+			std::cerr << "Unknown material type: " << materialType << std::endl;
+			//return false;
+		}
+
 		JSON_READ_NAME(document, "base_color", m_defaults.baseColor);
 		JSON_READ_NAME(document, "specular_color", m_defaults.specularColor);
 		JSON_READ_NAME(document, "shininess", m_defaults.shininess);

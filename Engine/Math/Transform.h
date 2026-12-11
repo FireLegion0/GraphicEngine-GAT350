@@ -39,8 +39,10 @@ namespace nu {
 		void Read(const json::value_t& value) {
 			JSON_READ_REQ(value, position);
 
-			glm::vec3 euler;
+			glm::vec3 euler = glm::vec3(0.0f);
 			JSON_READ_NAME_REQ(value, "rotation", euler);
+			SetRotation(euler);
+
 			JSON_READ_REQ(value, scale);
 		}
 
@@ -51,11 +53,8 @@ namespace nu {
 			glm::vec3 euler = GetRotation();
 
 			if (ImGui::DragFloat3("Rotation", glm::value_ptr(euler), 0.1f))
-
 			{
-
 				SetRotation(euler);
-
 			}
 
 			ImGui::DragFloat3("Scale", glm::value_ptr(scale), 0.1f);
